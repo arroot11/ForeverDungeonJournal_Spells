@@ -30,5 +30,5 @@ spell lists become available.
 
 License
 -------
-The original addon code and data mappings are licensed under MIT; see LICENSE.txt.
+The original addon code and data mappings are licensed under MIT; see LICENSE.
 Third-party game content, assets, and linked source material are not relicensed here.
