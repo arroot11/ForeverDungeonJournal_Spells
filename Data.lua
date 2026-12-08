@@ -470,9 +470,9 @@ addon.Bosses = {
         ["Lyn the Ignored"] = {
             source = "https://forever.warcraftdb.com/data/encounter/303",
             spells = {
-                { name = "Raise Dead", icon = "Interface\\Icons\\spell_shadow_raisedead" },
-                { name = "Shadow Bolt Volley", icon = "Interface\\Icons\\spell_shadow_shadowbolt" },
-                { name = "Curse of Thorns", icon = "Interface\\Icons\\spell_shadow_antishadow" },
+                { id = 1303266, name = "Raise Dead", icon = "Interface\\Icons\\spell_shadow_raisedead", source = "https://www.wowhead.com/forever/spell=1303266" },
+                { id = 17228, name = "Shadow Bolt Volley", icon = "Interface\\Icons\\spell_shadow_shadowbolt", source = "https://www.wowhead.com/forever/spell=17228" },
+                { id = 1304473, name = "Curse of Thorns", icon = "Interface\\Icons\\spell_shadow_antishadow", source = "https://www.wowhead.com/forever/spell=1304473" },
             },
         },
         ["Atrexis the Grave Knight"] = {
@@ -853,9 +853,10 @@ addon.Bosses = {
         ["Bossman Toof"] = {
             source = "https://forever.warcraftdb.com/data/encounter/344",
             spells = {
-                { name = "Mortal Strike", icon = "Interface\\Icons\\ability_warrior_savageblow" },
-                { name = "Thunderclap", icon = "Interface\\Icons\\spell_nature_thunderclap" },
-                { name = "Demoralizing Shout", icon = "Interface\\Icons\\ability_warrior_warcry" },
+                { id = 1604, name = "Dazed", iconFileDataID = 135860, source = "https://www.wowhead.com/forever/spell=1604" },
+                { id = 16856, name = "Mortal Strike", icon = "Interface\\Icons\\ability_warrior_savageblow", source = "https://www.wowhead.com/forever/spell=16856" },
+                { id = 15548, name = "Thunderclap", icon = "Interface\\Icons\\spell_nature_thunderclap", source = "https://www.wowhead.com/forever/spell=15548" },
+                { id = 16244, name = "Demoralizing Shout", icon = "Interface\\Icons\\ability_warrior_warcry", source = "https://www.wowhead.com/forever/spell=16244" },
             },
         },
     },
@@ -1944,7 +1945,8 @@ addon.Bosses = {
         ["Gill"] = {
             source = "https://forever.warcraftdb.com/data/encounter/345",
             spells = {
-                { name = "Throw Dynamite", icon = "Interface\\Icons\\spell_fire_selfdestruct" },
+                { id = 1604, name = "Dazed", iconFileDataID = 135860, source = "https://www.wowhead.com/forever/spell=1604" },
+                { id = 1291692, name = "Throw Dynamite", icon = "Interface\\Icons\\spell_fire_selfdestruct", source = "https://www.wowhead.com/forever/spell=1291692" },
             },
         },
         ["Umbra"] = {
@@ -1986,8 +1988,8 @@ addon.Bosses = {
         ["Titanosaur"] = {
             source = "https://forever.warcraftdb.com/data/encounter/330",
             spells = {
-                { name = "Terrifying Roar", icon = "Interface\\Icons\\ability_devour" },
-                { name = "Mighty Blow", icon = "Interface\\Icons\\inv_gauntlets_05" },
+                { id = 1294313, name = "Terrifying Roar", icon = "Interface\\Icons\\ability_devour", source = "https://www.wowhead.com/forever/spell=1294313" },
+                { id = 1294312, name = "Mighty Blow", icon = "Interface\\Icons\\inv_gauntlets_05", source = "https://www.wowhead.com/forever/spell=1294312" },
             },
         },
         ["Ravasaur Hunters"] = {
@@ -1999,34 +2001,33 @@ addon.Bosses = {
         ["Thunderhoof"] = {
             source = "https://forever.warcraftdb.com/data/encounter/332",
             spells = {
-                { name = "Lightning Bolt", icon = "Interface\\Icons\\spell_nature_lightning" },
-                { name = "Shock", icon = "Interface\\Icons\\spell_nature_earthshock" },
-                { name = "Chain Lightning", icon = "Interface\\Icons\\spell_nature_chainlightning" },
-                { name = "Thunderclap", icon = "Interface\\Icons\\spell_nature_thunderclap" },
-                { name = "Lightning Cloud", icon = "Interface\\Icons\\spell_nature_callstorm" },
+                { id = 12553, name = "Shock", icon = "Interface\\Icons\\spell_nature_earthshock", source = "https://www.wowhead.com/forever/spell=12553" },
+                { id = 1310513, name = "Chain Lightning", icon = "Interface\\Icons\\spell_nature_chainlightning", source = "https://www.wowhead.com/forever/spell=1310513" },
+                { id = 8078, name = "Thunderclap", icon = "Interface\\Icons\\spell_nature_thunderclap", source = "https://www.wowhead.com/forever/spell=8078" },
+                { id = 1301404, name = "Lightning Cloud", icon = "Interface\\Icons\\spell_nature_callstorm", source = "https://www.wowhead.com/forever/spell=1301404" },
             },
         },
         ["Venomridge"] = {
             source = "https://forever.warcraftdb.com/data/encounter/333",
             spells = {
-                { name = "Poison Bolt Volley", icon = "Interface\\Icons\\spell_nature_corrosivebreath" },
-                { name = "Tendon Rip", icon = "Interface\\Icons\\ability_criticalstrike" },
+                { id = 1310365, name = "Poison Bolt Volley", icon = "Interface\\Icons\\spell_nature_corrosivebreath", source = "https://www.wowhead.com/forever/spell=1310365" },
+                { id = 3604, name = "Tendon Rip", icon = "Interface\\Icons\\ability_criticalstrike", source = "https://www.wowhead.com/forever/spell=3604" },
             },
         },
         ["Direhorn Matriarch"] = {
             source = "https://forever.warcraftdb.com/data/encounter/334",
             spells = {
-                { name = "Puncture", icon = "Interface\\Icons\\ability_gouge" },
-                { name = "Tail Lash", icon = "Interface\\Icons\\inv_misc_monsterscales_05" },
-                { name = "Trihorn Charge", icon = "Interface\\Icons\\ability_warrior_charge" },
+                { id = 1287886, name = "Puncture", icon = "Interface\\Icons\\ability_gouge", source = "https://www.wowhead.com/forever/spell=1287886" },
+                { id = 1287872, name = "Tail Lash", icon = "Interface\\Icons\\inv_misc_monsterscales_05", source = "https://www.wowhead.com/forever/spell=1287872" },
+                { id = 1287876, name = "Trihorn Charge", icon = "Interface\\Icons\\ability_warrior_charge", source = "https://www.wowhead.com/forever/spell=1287876" },
             },
         },
         ["Cinder"] = {
             source = "https://forever.warcraftdb.com/data/encounter/335",
             spells = {
-                { name = "Conflagration", icon = "Interface\\Icons\\spell_fire_incinerate" },
-                { name = "Roar", icon = "Interface\\Icons\\ability_druid_challangingroar" },
-                { name = "Radiating Heat", icon = "Interface\\Icons\\spell_fire_fire" },
+                { id = 1310512, name = "Conflagration", icon = "Interface\\Icons\\spell_fire_incinerate", source = "https://www.wowhead.com/forever/spell=1310512" },
+                { id = 1310251, name = "Roar", icon = "Interface\\Icons\\ability_druid_challangingroar", source = "https://www.wowhead.com/forever/spell=1310251" },
+                { id = 1310267, name = "Radiating Heat", icon = "Interface\\Icons\\spell_fire_fire", source = "https://www.wowhead.com/forever/spell=1310267" },
             },
         },
         ["King Op"] = {
@@ -2037,33 +2038,36 @@ addon.Bosses = {
         ["Snowtalon"] = {
             source = "https://forever.warcraftdb.com/data/encounter/337",
             spells = {
-                { name = "Frost Nova", icon = "Interface\\Icons\\spell_frost_frostnova" },
-                { name = "Howling Blast", icon = "Interface\\Icons\\spell_frost_arcticwinds" },
+                { id = 1310354, name = "Frost Nova", icon = "Interface\\Icons\\spell_frost_frostnova", source = "https://www.wowhead.com/forever/spell=1310354" },
+                { id = 1310514, name = "Howling Blast", icon = "Interface\\Icons\\spell_frost_arcticwinds", source = "https://www.wowhead.com/forever/spell=1310514" },
             },
         },
         ["Bolt"] = {
             source = "https://forever.warcraftdb.com/data/encounter/338",
             spells = {
-                { name = "Chain Lightning", icon = "Interface\\Icons\\spell_nature_chainlightning" },
-                { name = "Thunderclap", icon = "Interface\\Icons\\spell_nature_thunderclap" },
+                { id = 1310513, name = "Chain Lightning", icon = "Interface\\Icons\\spell_nature_chainlightning", source = "https://www.wowhead.com/forever/spell=1310513" },
+                { id = 15588, name = "Thunderclap", icon = "Interface\\Icons\\spell_nature_thunderclap", source = "https://www.wowhead.com/forever/spell=15588" },
             },
         },
         ["Vitrix"] = {
             source = "https://forever.warcraftdb.com/data/encounter/339",
             spells = {
-                { name = "Poison Shock", icon = "Interface\\Icons\\spell_nature_acid_01" },
-                { name = "Leech Poison", icon = "Interface\\Icons\\spell_nature_nullifypoison" },
+                { id = 1312870, name = "Poison Shock", icon = "Interface\\Icons\\spell_nature_acid_01", source = "https://www.wowhead.com/forever/spell=1312870" },
+                { id = 1312869, name = "Leech Poison", icon = "Interface\\Icons\\spell_nature_nullifypoison", source = "https://www.wowhead.com/forever/spell=1312869" },
             },
         },
         ["Nanaya"] = {
             source = "https://forever.warcraftdb.com/data/encounter/340",
             spells = {
-                { name = "Sonic Screech", icon = "Interface\\Icons\\spell_shadow_teleport" },
-                { name = "Powerful Slam", icon = "Interface\\Icons\\ability_warrior_decisivestrike" },
-                { name = "Poison Cloud", icon = "Interface\\Icons\\spell_nature_abolishmagic" },
-                { name = "Blast Wave", icon = "Interface\\Icons\\spell_holy_excorcism_02" },
-                { name = "Chain Lightning", icon = "Interface\\Icons\\spell_nature_chainlightning" },
-                { name = "Blizzard", icon = "Interface\\Icons\\spell_frost_icestorm" },
+                { id = 1290464, name = "Sonic Screech", icon = "Interface\\Icons\\spell_shadow_teleport", source = "https://www.wowhead.com/forever/spell=1290464" },
+                { id = 1290463, name = "Powerful Slam", icon = "Interface\\Icons\\ability_warrior_decisivestrike", source = "https://www.wowhead.com/forever/spell=1290463" },
+                { id = 1291274, name = "Poison Cloud", icon = "Interface\\Icons\\spell_nature_abolishmagic", source = "https://www.wowhead.com/forever/spell=1291274" },
+                { id = 1291301, name = "Poison", icon = "Interface\\Icons\\spell_nature_corrosivebreath", source = "https://www.wowhead.com/forever/spell=1291301" },
+                { id = 1291176, name = "Blast Wave", icon = "Interface\\Icons\\spell_holy_excorcism_02", source = "https://www.wowhead.com/forever/spell=1291176" },
+                { id = 1291380, name = "Chain Lightning", icon = "Interface\\Icons\\spell_nature_chainlightning", source = "https://www.wowhead.com/forever/spell=1291380" },
+                { id = 1291167, name = "Blizzard", icon = "Interface\\Icons\\spell_frost_icestorm", source = "https://www.wowhead.com/forever/spell=1291167" },
+                { id = 1290506, name = "Energize", source = "https://www.wowhead.com/forever/spell=1290506" },
+                { id = 1290510, name = "Energized", source = "https://www.wowhead.com/forever/spell=1290510" },
             },
         },
     },

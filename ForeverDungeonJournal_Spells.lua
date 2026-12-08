@@ -270,7 +270,7 @@ local function RefreshSpellRows()
         end
 
         row.spellID = spellID
-        row.icon:SetTexture(ability.iconFileDataID or ability.icon or clientIcon or "Interface\\Icons\\INV_Misc_Book_09")
+        row.icon:SetTexture(clientIcon or ability.iconFileDataID or ability.icon or "Interface\\Icons\\INV_Misc_Book_09")
         row.icon:SetSize(compact and 22 or 38, compact and 22 or 38)
         row.icon:ClearAllPoints()
         row.icon:SetPoint("LEFT", row, "LEFT", compact and 5 or 10, 0)
