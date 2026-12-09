@@ -1,8 +1,11 @@
 local _, addon = ...
 addon = addon or {}
 
-local TAB_SPACE = 30
-local TAB_X_OFFSET = 92
+local LOOT_LIST_TOP_WITH_TABS = -124
+local LOOT_LIST_TOP_WITH_NOTICE_AND_TABS = -146
+local TABS_LEFT = 86
+local TABS_TOP = -98
+local NOTICE_ROW_HEIGHT = 22
 local ROW_GAP = 7
 
 local journalFrame
@@ -13,13 +16,16 @@ local emptyLabel
 local itemsTab
 local spellsTab
 local compactButton
+local nativeLootCompactButton
+local nativeLootCompactWasShown
 local spellRows = {}
 local activeTab = "items"
 local integrationReady = false
 local lastObservedSelectionKey
 local watcherElapsed = 0
-local originalLootScrollPoint
-local tabSpaceReserved = false
+local reservedScrollY
+local originalScrollY
+local tabsTop
 local spellAddonDB = _G.ForeverDungeonJournal_SpellsDB
 if type(spellAddonDB) ~= "table" then
     spellAddonDB = {}
@@ -148,6 +154,26 @@ local function ApplyJournalRowTheme()
     return style
 end
 
+local function GetTabsTop()
+    local notice = journalFrame and journalFrame.stockadeLootTBD
+    return notice and notice:IsShown() and (TABS_TOP - NOTICE_ROW_HEIGHT) or TABS_TOP
+end
+
+local function PositionCompactButton()
+    if not compactButton or not lootScroll then
+        return false
+    end
+
+    local parent = lootScroll:GetParent()
+    if not parent then
+        return false
+    end
+
+    compactButton:ClearAllPoints()
+    compactButton:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -30, GetTabsTop())
+    return true
+end
+
 local function UpdateCompactButton(detailedHeight, rowTheme)
     if not compactButton then
         return
@@ -160,6 +186,7 @@ local function UpdateCompactButton(detailedHeight, rowTheme)
         return
     end
 
+    PositionCompactButton()
     compactButton.text:SetText(IsSpellCompact() and "Detailed" or "Compact")
     if compactButton.text.SetWidth then
         compactButton.text:SetWidth(math.max(70, compactButton.text:GetStringWidth() or 70))
@@ -314,56 +341,57 @@ local function RefreshSpellRows()
     HideUnusedRows(#abilities + 1)
 end
 
+local function ReserveTabRow(reserve, titleShown)
+    local point, relativeTo, relativePoint, x, y
+    for index = 1, lootScroll:GetNumPoints() do
+        point, relativeTo, relativePoint, x, y = lootScroll:GetPoint(index)
+        if point == "TOPLEFT" then
+            break
+        end
+    end
+    if point ~= "TOPLEFT" or type(y) ~= "number" then
+        return
+    end
+
+    if reserve then
+        -- Match the journal's item-count layout even if the scroll was already moved.
+        local notice = journalFrame.stockadeLootTBD
+        local targetY = notice and notice:IsShown()
+            and LOOT_LIST_TOP_WITH_NOTICE_AND_TABS or LOOT_LIST_TOP_WITH_TABS
+        if y ~= targetY then
+            if y ~= reservedScrollY then
+                originalScrollY = y
+            end
+            reservedScrollY = targetY
+            lootScroll:SetPoint(point, relativeTo or lootScroll:GetParent(), relativePoint or point, x, targetY)
+        end
+    elseif not reserve then
+        if not titleShown and originalScrollY and y == reservedScrollY then
+            lootScroll:SetPoint(point, relativeTo or lootScroll:GetParent(), relativePoint or point, x, originalScrollY)
+        end
+        reservedScrollY = nil
+        originalScrollY = nil
+    end
+end
+
 local function PositionTabs()
     if not lootScroll or not itemsTab or not spellsTab then
         return
     end
 
+    local lootTitle = journalFrame and journalFrame.lootTitle
+    local besideTitle = lootTitle ~= nil and lootTitle:IsShown()
+    ReserveTabRow(not besideTitle, besideTitle)
+    local top = GetTabsTop()
+    if tabsTop == top then
+        return
+    end
+    tabsTop = top
+
     itemsTab:ClearAllPoints()
-    itemsTab:SetPoint("BOTTOMLEFT", lootScroll, "TOPLEFT", TAB_X_OFFSET, 4)
+    itemsTab:SetPoint("TOPLEFT", lootScroll:GetParent(), "TOPLEFT", TABS_LEFT, top)
     spellsTab:ClearAllPoints()
     spellsTab:SetPoint("LEFT", itemsTab, "RIGHT", 5, 0)
-end
-
-local function ReserveTabSpace(reserve)
-    if not lootScroll then
-        return
-    end
-
-    if reserve and tabSpaceReserved then
-        return
-    end
-
-    local parent = lootScroll:GetParent()
-    if reserve then
-        local point, relativeTo, relativePoint, x, y = lootScroll:GetPoint(1)
-        if not point or y == nil then
-            return
-        end
-
-        originalLootScrollPoint = {
-            point = point,
-            relativeTo = relativeTo,
-            relativePoint = relativePoint,
-            x = x,
-            y = y,
-        }
-        lootScroll:ClearAllPoints()
-        lootScroll:SetPoint(point, relativeTo or parent, relativePoint or point, x or 12, y - TAB_SPACE)
-        lootScroll:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -29, 11)
-        tabSpaceReserved = true
-        return
-    end
-
-    if not tabSpaceReserved or not originalLootScrollPoint then
-        return
-    end
-
-    local anchor = originalLootScrollPoint
-    lootScroll:ClearAllPoints()
-    lootScroll:SetPoint(anchor.point, anchor.relativeTo or parent, anchor.relativePoint or anchor.point, anchor.x or 12, anchor.y)
-    lootScroll:SetPoint("BOTTOMRIGHT", parent, "BOTTOMRIGHT", -29, 11)
-    tabSpaceReserved = false
 end
 
 local function IsSpecialBossPage(boss)
@@ -401,15 +429,48 @@ local function UpdateTabVisibility()
         itemsTab:Hide()
         spellsTab:Hide()
         if compactButton then compactButton:Hide() end
-        ReserveTabSpace(false)
+        local lootTitle = journalFrame.lootTitle
+        ReserveTabRow(false, lootTitle and lootTitle:IsShown())
         return false
     end
 
-    ReserveTabSpace(true)
     PositionTabs()
     itemsTab:Show()
     spellsTab:Show()
     return true
+end
+
+local function HideNativeLootCompactButton()
+    local button = journalFrame and journalFrame.lootCompactButton
+    if not button then
+        return
+    end
+
+    if nativeLootCompactButton ~= button then
+        if nativeLootCompactButton then
+            if nativeLootCompactWasShown then
+                nativeLootCompactButton:Show()
+            else
+                nativeLootCompactButton:Hide()
+            end
+        end
+        nativeLootCompactButton = button
+        nativeLootCompactWasShown = button:IsShown()
+    end
+
+    button:Hide()
+end
+
+local function RestoreNativeLootCompactButton()
+    if not nativeLootCompactButton then
+        return
+    end
+
+    if nativeLootCompactButton == (journalFrame and journalFrame.lootCompactButton) then
+        nativeLootCompactButton:SetShown(nativeLootCompactWasShown == true)
+    end
+    nativeLootCompactButton = nil
+    nativeLootCompactWasShown = nil
 end
 
 local function ApplyActiveTab()
@@ -423,11 +484,13 @@ local function ApplyActiveTab()
     end
 
     if activeTab == "spells" then
+        HideNativeLootCompactButton()
         lootContent:Hide()
         spellContent:Show()
         lootScroll:SetScrollChild(spellContent)
         RefreshSpellRows()
     else
+        RestoreNativeLootCompactButton()
         if compactButton then compactButton:Hide() end
         spellContent:Hide()
         lootContent:Show()
@@ -442,6 +505,11 @@ local function SelectTab(tab)
 end
 
 local function OnLootRefreshed()
+    if activeTab == "spells" and nativeLootCompactButton
+        and nativeLootCompactButton == (journalFrame and journalFrame.lootCompactButton)
+    then
+        nativeLootCompactWasShown = nativeLootCompactButton:IsShown()
+    end
     UpdateTabVisibility()
     ApplyActiveTab()
 end
@@ -502,7 +570,7 @@ local function CreateIntegration()
 
     compactButton = CreateFrame("Button", nil, rightPanel, "BackdropTemplate")
     compactButton:SetSize(104, 20)
-    compactButton:SetPoint("BOTTOMRIGHT", lootScroll, "TOPRIGHT", 0, 4)
+    PositionCompactButton()
     SetRowBackdrop(compactButton)
     compactButton.text = compactButton:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalSmall")
     compactButton.text:SetPoint("CENTER")
@@ -589,6 +657,11 @@ selectionWatcher:SetScript("OnUpdate", function(_, elapsed)
         lastObservedSelectionKey = key
         UpdateTabVisibility()
         ApplyActiveTab()
+    elseif itemsTab and itemsTab:IsShown() then
+        PositionTabs()
+        if compactButton and compactButton:IsShown() then
+            PositionCompactButton()
+        end
     end
 end)
 
