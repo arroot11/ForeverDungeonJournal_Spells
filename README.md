@@ -23,10 +23,11 @@ not have a public spell ID; those rows show their supplied name and icon but
 cannot open an ID-based client spell tooltip. Some bosses still have no
 verified ability rows and show the empty-state message.
 
-Raid spell data is staged the same way. Onyxia's Lair currently has seven
-spell entries ready; they will appear automatically when ForeverDungeonJournal
-adds a matching Onyxia boss page. Other upcoming raids can be added as their
-spell lists become available.
+Raid spell data is included for Onyxia's Lair, 5 Barrow Deeps bosses, and 9
+Hyjal Summit boss entries. Vaelorian, Elder Sendariel, Lady Starsong, and Mave
+Whisperwind are combined under Council of Thorns. Each entry uses the spell IDs
+and icon names from the provided Wowhead: Forever ability lists. The remaining
+raid encounters can be filled in as their spell data becomes available.
 
 License
 -------

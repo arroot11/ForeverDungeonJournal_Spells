@@ -2780,3 +2780,222 @@ addon.Bosses["Upper Blackrock Spire"]["Gyth"] = {
         { id = 16328, name = "Summon Rend Blackhand", iconFileDataID = 132269, source = "https://www.wowhead.com/forever/spell=16328" },
     },
 }
+-- Raid spell data from the provided Wowhead: Forever ability lists.
+
+addon.Bosses["Barrow Deeps"] = addon.Bosses["Barrow Deeps"] or {}
+addon.Bosses["Barrow Deeps"]["Chillhowl"] = {
+    source = "https://www.wowhead.com/forever/npc=259867/chillhowl#abilities;mode:n10",
+    spells = {
+        { id = 1302609, name = "Bitter Cold", icon = "Interface\\Icons\\ability_mage_freeze", source = "https://www.wowhead.com/forever/spell=1302609" },
+        { id = 1302623, name = "Rime Slam", icon = "Interface\\Icons\\spell_frost_iceclaw", source = "https://www.wowhead.com/forever/spell=1302623" },
+        { id = 1302766, name = "Snowlder Toss", icon = "Interface\\Icons\\inv_ammo_snowball", source = "https://www.wowhead.com/forever/spell=1302766" },
+        { id = 1302770, name = "Snowlder Toss", icon = "Interface\\Icons\\inv_ammo_snowball", source = "https://www.wowhead.com/forever/spell=1302770" },
+        { id = 1302846, name = "Snowlder Toss", icon = "Interface\\Icons\\inv_ammo_snowball", source = "https://www.wowhead.com/forever/spell=1302846" },
+        { id = 1302882, name = "Frigid Squall", icon = "Interface\\Icons\\spell_shadow_soulleech_2", source = "https://www.wowhead.com/forever/spell=1302882" },
+        { id = 1302987, name = "Stalagmite Upheaval", icon = "Interface\\Icons\\spell_frost_iceshard", source = "https://www.wowhead.com/forever/spell=1302987" },
+        { id = 1302989, name = "Stalagmite Upheaval", icon = "Interface\\Icons\\spell_frost_iceshard", source = "https://www.wowhead.com/forever/spell=1302989" },
+        { id = 1304936, name = "Furious Smash", icon = "Interface\\Icons\\ability_deathknight_pillaroffrost", source = "https://www.wowhead.com/forever/spell=1304936" },
+        { id = 1305105, name = "Stalagmite Upheaval", icon = "Interface\\Icons\\spell_frost_iceshard", source = "https://www.wowhead.com/forever/spell=1305105" },
+        { id = 1305338, name = "Snowdrift", icon = "Interface\\Icons\\spell_frost_chillingblast", source = "https://www.wowhead.com/forever/spell=1305338" },
+        { id = 1311628, name = "Blizzard", icon = "Interface\\Icons\\spell_frost_icestorm", source = "https://www.wowhead.com/forever/spell=1311628" },
+    },
+}
+
+addon.Bosses["Barrow Deeps"] = addon.Bosses["Barrow Deeps"] or {}
+addon.Bosses["Barrow Deeps"]["Khalith the Dreadspinner"] = {
+    source = "https://www.wowhead.com/forever/npc=259902/khalith-the-dreadspinner#abilities;mode:n10",
+    spells = {
+        { id = 1308194, name = "Coiled Gallows", icon = "Interface\\Icons\\inv_misc_web_01", source = "https://www.wowhead.com/forever/spell=1308194" },
+        { id = 1308207, name = "Fixate", icon = "Interface\\Icons\\ability_fixated_state_red", source = "https://www.wowhead.com/forever/spell=1308207" },
+        { id = 1311115, name = "Enrage", icon = "Interface\\Icons\\spell_shadow_unholyfrenzy", source = "https://www.wowhead.com/forever/spell=1311115" },
+    },
+}
+
+addon.Bosses["Barrow Deeps"] = addon.Bosses["Barrow Deeps"] or {}
+addon.Bosses["Barrow Deeps"]["Amethrax"] = {
+    source = "https://www.wowhead.com/forever/npc=259907/amethrax#abilities;mode:n10",
+    spells = {
+        { id = 1304518, name = "Amethyst Attunement", icon = "Interface\\Icons\\inv_jewelcrafting_nightseye_02", source = "https://www.wowhead.com/forever/spell=1304518" },
+        { id = 1305127, name = "Amethyst Expulsion", icon = "Interface\\Icons\\inv_ore_eternium", source = "https://www.wowhead.com/forever/spell=1305127" },
+        { id = 1305867, name = "Geode Pulse", icon = "Interface\\Icons\\inv_datacrystal07", source = "https://www.wowhead.com/forever/spell=1305867" },
+        { id = 1322304, name = "Crystal Breaker", icon = "Interface\\Icons\\inv_weapon_hand_08", source = "https://www.wowhead.com/forever/spell=1322304" },
+    },
+}
+
+addon.Bosses["Barrow Deeps"] = addon.Bosses["Barrow Deeps"] or {}
+addon.Bosses["Barrow Deeps"]["Elder Tangleclaw"] = {
+    source = "https://www.wowhead.com/forever/npc=259904/elder-tangleclaw#abilities;mode:n10",
+    spells = {
+        { id = 1298801, name = "Summon Totem", icon = "Interface\\Icons\\trade_engineering", source = "https://www.wowhead.com/forever/spell=1298801" },
+        { id = 1299004, name = "Furious Assault", icon = "Interface\\Icons\\ability_skyreach_four_wind", source = "https://www.wowhead.com/forever/spell=1299004" },
+        { id = 1302131, name = "Chain Lightning", icon = "Interface\\Icons\\spell_nature_chainlightning", source = "https://www.wowhead.com/forever/spell=1302131" },
+        { id = 1302496, name = "Totemic Resurgence", icon = "Interface\\Icons\\ability_shaman_totemrelocation", source = "https://www.wowhead.com/forever/spell=1302496" },
+    },
+}
+
+addon.Bosses["Barrow Deeps"] = addon.Bosses["Barrow Deeps"] or {}
+addon.Bosses["Barrow Deeps"]["Well of Sorrow"] = {
+    source = "https://www.wowhead.com/forever/npc=259866/well-of-sorrow#abilities;mode:n10",
+    spells = {
+        { id = 1293400, name = "Summon Tears", icon = "Interface\\Icons\\inv_maldraxxusslime_green", source = "https://www.wowhead.com/forever/spell=1293400" },
+        { id = 1293569, name = "Merciless Flood", icon = "Interface\\Icons\\shaman_pvp_ripplingwaters", source = "https://www.wowhead.com/forever/spell=1293569" },
+        { id = 1293599, name = "Hydraulic Press", icon = "Interface\\Icons\\shaman_pvp_ripplingwaters", source = "https://www.wowhead.com/forever/spell=1293599" },
+        { id = 1293604, name = "Violent Swell", icon = "Interface\\Icons\\ability_shawaterelemental_split", source = "https://www.wowhead.com/forever/spell=1293604" },
+        { id = 1311134, name = "Power Overwhelming", icon = "Interface\\Icons\\inv_artifact_powerofthedarkside", source = "https://www.wowhead.com/forever/spell=1311134" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Bandalar"] = {
+    source = "https://www.wowhead.com/forever/npc=249790/bandalar-summit-guardian#abilities;mode:20player",
+    spells = {
+        { id = 1250316, name = "Force of Nature", icon = "Interface\\Icons\\spell_nature_naturesblessing", source = "https://www.wowhead.com/forever/spell=1250316" },
+        { id = 1250320, name = "Force of Nature", icon = "Interface\\Icons\\spell_nature_naturesblessing", source = "https://www.wowhead.com/forever/spell=1250320" },
+        { id = 1250381, name = "Entangling Roots", icon = "Interface\\Icons\\spell_nature_stranglevines", source = "https://www.wowhead.com/forever/spell=1250381" },
+        { id = 1250387, name = "Heaven's Wrath", icon = "Interface\\Icons\\ability_vehicle_electrocharge", source = "https://www.wowhead.com/forever/spell=1250387" },
+        { id = 1250396, name = "Heaven's Wrath", icon = "Interface\\Icons\\ability_vehicle_electrocharge", source = "https://www.wowhead.com/forever/spell=1250396" },
+        { id = 1250494, name = "Wild Slash", icon = "Interface\\Icons\\inv_sword_1h_nature_d_01", source = "https://www.wowhead.com/forever/spell=1250494" },
+        { id = 1330887, name = "Thorns Aura", icon = "Interface\\Icons\\spell_nature_thorns", source = "https://www.wowhead.com/forever/spell=1330887" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Old Gloomlurker"] = {
+    source = "https://www.wowhead.com/forever/npc=250070/old-gloomlurker#abilities;mode:20player",
+    spells = {
+        { id = 1271848, name = "Gruesome Wail", icon = "Interface\\Icons\\spell_shadow_deathscream", source = "https://www.wowhead.com/forever/spell=1271848" },
+        { id = 1289927, name = "Renewing Fog", icon = "Interface\\Icons\\ability_monk_renewingmists", source = "https://www.wowhead.com/forever/spell=1289927" },
+        { id = 1306438, name = "Mournful Blow", icon = "Interface\\Icons\\ability_kick", source = "https://www.wowhead.com/forever/spell=1306438" },
+        { id = 1315307, name = "Beseech the Mists", icon = "Interface\\Icons\\ability_vanish", source = "https://www.wowhead.com/forever/spell=1315307" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Kathris the Haunted"] = {
+    source = "https://www.wowhead.com/forever/npc=250077/kathris#abilities;mode:20player",
+    spells = {
+        { id = 1269404, name = "Shrouding Bolt", icon = "Interface\\Icons\\spell_shadow_shadowbolt", source = "https://www.wowhead.com/forever/spell=1269404" },
+        { id = 1269546, name = "Shriek", icon = "Interface\\Icons\\spell_shadow_deathsembrace", source = "https://www.wowhead.com/forever/spell=1269546" },
+        { id = 1269554, name = "Haunt", icon = "Interface\\Icons\\ability_warlock_haunt", source = "https://www.wowhead.com/forever/spell=1269554" },
+        { id = 1269555, name = "Soul Rip", icon = "Interface\\Icons\\spell_shadow_haunting", source = "https://www.wowhead.com/forever/spell=1269555" },
+        { id = 1269872, name = "Haunt", icon = "Interface\\Icons\\ability_warlock_haunt", source = "https://www.wowhead.com/forever/spell=1269872" },
+        { id = 1270187, name = "Soul Vigor", icon = "Interface\\Icons\\inv_shadowflame_nova", source = "https://www.wowhead.com/forever/spell=1270187" },
+        { id = 1270498, name = "Soul Tether", icon = "Interface\\Icons\\inv_shadowflame_orb", source = "https://www.wowhead.com/forever/spell=1270498" },
+        { id = 1286298, name = "Soul Rip", icon = "Interface\\Icons\\spell_shadow_haunting", source = "https://www.wowhead.com/forever/spell=1286298" },
+        { id = 1286299, name = "Soul Rip", icon = "Interface\\Icons\\spell_shadow_haunting", source = "https://www.wowhead.com/forever/spell=1286299" },
+        { id = 1286301, name = "Soul Siphon", icon = "Interface\\Icons\\spell_shadow_haunting_grey", source = "https://www.wowhead.com/forever/spell=1286301" },
+        { id = 1289433, name = "Shadow Vent", icon = "Interface\\Icons\\ability_rogue_envelopingshadows", source = "https://www.wowhead.com/forever/spell=1289433" },
+        { id = 1289434, name = "Cause Insanity", icon = "Interface\\Icons\\spell_shadow_possession", source = "https://www.wowhead.com/forever/spell=1289434" },
+        { id = 1289435, name = "Tortured Mind", icon = "Interface\\Icons\\spell_shadow_possession", source = "https://www.wowhead.com/forever/spell=1289435" },
+        { id = 1294620, name = "Aura of Fear", icon = "Interface\\Icons\\spell_shadow_possession", source = "https://www.wowhead.com/forever/spell=1294620" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Elder Minderel"] = {
+    source = "https://www.wowhead.com/forever/npc=253861/elder-minderel#abilities;mode:20player",
+    spells = {
+        { id = 1286043, name = "Prismatic Affliction", icon = "Interface\\Icons\\spell_nature_wispsplodegreen", source = "https://www.wowhead.com/forever/spell=1286043" },
+        { id = 1288447, name = "Debilitate", icon = "Interface\\Icons\\spell_shadow_lifedrain02", source = "https://www.wowhead.com/forever/spell=1288447" },
+        { id = 1288548, name = "Thorns Aura", icon = "Interface\\Icons\\spell_nature_thorns", source = "https://www.wowhead.com/forever/spell=1288548" },
+        { id = 1288558, name = "Enfeeble", icon = "Interface\\Icons\\spell_shadow_felmending", source = "https://www.wowhead.com/forever/spell=1288558" },
+        { id = 1288559, name = "Bloom", icon = "Interface\\Icons\\spell_nature_nullifypoison", source = "https://www.wowhead.com/forever/spell=1288559" },
+        { id = 1288560, name = "Wither", icon = "Interface\\Icons\\spell_druid_swarm", source = "https://www.wowhead.com/forever/spell=1288560" },
+        { id = 1288561, name = "Faerie Fire", icon = "Interface\\Icons\\spell_nature_faeriefire", source = "https://www.wowhead.com/forever/spell=1288561" },
+        { id = 1289916, name = "Cyclone", icon = "Interface\\Icons\\ability_druid_cyclone", source = "https://www.wowhead.com/forever/spell=1289916" },
+        { id = 1289941, name = "Cyclonic Winds", icon = "Interface\\Icons\\ability_druid_cyclone", source = "https://www.wowhead.com/forever/spell=1289941" },
+        { id = 1290040, name = "Enfeeble", icon = "Interface\\Icons\\spell_shadow_felmending", source = "https://www.wowhead.com/forever/spell=1290040" },
+        { id = 1293874, name = "Debilitate", icon = "Interface\\Icons\\spell_shadow_lifedrain02", source = "https://www.wowhead.com/forever/spell=1293874" },
+        { id = 1293889, name = "Crystallize", icon = "Interface\\Icons\\spell_frost_ice-shards", source = "https://www.wowhead.com/forever/spell=1293889" },
+        { id = 1307848, name = "Strength of the Moon", icon = "Interface\\Icons\\inv_staff_01", source = "https://www.wowhead.com/forever/spell=1307848" },
+        { id = 1331079, name = "Moonfire", icon = "Interface\\Icons\\spell_nature_starfall", source = "https://www.wowhead.com/forever/spell=1331079" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Ancient of Decay"] = {
+    source = "https://www.wowhead.com/forever/npc=250076/ancient-of-decay#abilities;mode:20player",
+    spells = {
+        { id = 1258277, name = "Putrid Strike", icon = "Interface\\Icons\\ability_smash", source = "https://www.wowhead.com/forever/spell=1258277" },
+        { id = 1258572, name = "Rotting Breath", icon = "Interface\\Icons\\spell_deathknight_necroticplague", source = "https://www.wowhead.com/forever/spell=1258572" },
+        { id = 1258747, name = "Mycosis", icon = "Interface\\Icons\\inv_mushroom_09", source = "https://www.wowhead.com/forever/spell=1258747" },
+        { id = 1258974, name = "Putrefaction", icon = "Interface\\Icons\\ability_creature_poison_06", source = "https://www.wowhead.com/forever/spell=1258974" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Sylvestris Dusksong"] = {
+    source = "https://www.wowhead.com/forever/npc=257638/sylvestris-dusksong#abilities;mode:20player",
+    spells = {
+        { id = 1272606, name = "Rain of Arrows", icon = "Interface\\Icons\\inv_ammo_arrow_01", source = "https://www.wowhead.com/forever/spell=1272606" },
+        { id = 1272758, name = "Ricochet", icon = "Interface\\Icons\\inv_ability_darkrangerhunter_blackarrow", source = "https://www.wowhead.com/forever/spell=1272758" },
+        { id = 1272771, name = "Charged Shot", icon = "Interface\\Icons\\ability_hunter_zenarchery", source = "https://www.wowhead.com/forever/spell=1272771" },
+        { id = 1272794, name = "Elune's Grace", icon = "Interface\\Icons\\spell_holy_elunesgrace", source = "https://www.wowhead.com/forever/spell=1272794" },
+        { id = 1272941, name = "Shoot", icon = "Interface\\Icons\\ability_marksmanship", source = "https://www.wowhead.com/forever/spell=1272941" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Anara Chillwind"] = {
+    source = "https://www.wowhead.com/forever/npc=249787/anara-chillwind#abilities;mode:20player",
+    spells = {
+        { id = 1270650, name = "Lunar Fire", icon = "Interface\\Icons\\spell_nature_starfall", source = "https://www.wowhead.com/forever/spell=1270650" },
+        { id = 1270651, name = "Umbral Fire", icon = "Interface\\Icons\\spell_nature_starfall", source = "https://www.wowhead.com/forever/spell=1270651" },
+        { id = 1270830, name = "Lunar Expulsion", icon = "Interface\\Icons\\spell_mage_arcaneorb_nightborne", source = "https://www.wowhead.com/forever/spell=1270830" },
+        { id = 1271008, name = "Umbral Expulsion", icon = "Interface\\Icons\\spell_shadow_seedofdestruction", source = "https://www.wowhead.com/forever/spell=1271008" },
+        { id = 1271047, name = "Umbral Venting", icon = "Interface\\Icons\\ability_warlock_shadowfurytga", source = "https://www.wowhead.com/forever/spell=1271047" },
+        { id = 1271100, name = "Lunar Venting", icon = "Interface\\Icons\\spell_nature_wispsplode", source = "https://www.wowhead.com/forever/spell=1271100" },
+        { id = 1271351, name = "Lunar Mark", icon = "Interface\\Icons\\spell_nature_moonglow", source = "https://www.wowhead.com/forever/spell=1271351" },
+        { id = 1271352, name = "Umbral Mark", icon = "Interface\\Icons\\artifactability_balancedruid_newmoon", source = "https://www.wowhead.com/forever/spell=1271352" },
+        { id = 1271632, name = "Astral Bulwark", icon = "Interface\\Icons\\spell_arcane_arcaneresilience", source = "https://www.wowhead.com/forever/spell=1271632" },
+        { id = 1286114, name = "Starfall", icon = "Interface\\Icons\\ability_druid_starfall", source = "https://www.wowhead.com/forever/spell=1286114" },
+        { id = 1288388, name = "Lunar Cascade", icon = "Interface\\Icons\\spell_arcane_starfire", source = "https://www.wowhead.com/forever/spell=1288388" },
+        { id = 1293989, name = "Singularity", icon = "Interface\\Icons\\ability_priest_cascade_shadow", source = "https://www.wowhead.com/forever/spell=1293989" },
+        { id = 1293991, name = "Singularity", icon = "Interface\\Icons\\inv_engineering_90_blackhole", source = "https://www.wowhead.com/forever/spell=1293991" },
+        { id = 1294728, name = "Starfall", icon = "Interface\\Icons\\ability_druid_starfall", source = "https://www.wowhead.com/forever/spell=1294728" },
+        { id = 1294848, name = "Lunar Cascade", icon = "Interface\\Icons\\spell_arcane_starfire", source = "https://www.wowhead.com/forever/spell=1294848" },
+        { id = 1294928, name = "Gravity Well", icon = "Interface\\Icons\\spell_priest_shadoworbs", source = "https://www.wowhead.com/forever/spell=1294928" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Tracker Stillwind"] = {
+    source = "https://www.wowhead.com/forever/npc=250074/tracker-stillwind#abilities;mode:20player",
+    spells = {
+        { id = 1285990, name = "Howling Wind", icon = "Interface\\Icons\\spell_nature_cyclone", source = "https://www.wowhead.com/forever/spell=1285990" },
+        { id = 1287976, name = "Serrated Barb", icon = "Interface\\Icons\\ability_hunter_barbedshot", source = "https://www.wowhead.com/forever/spell=1287976" },
+        { id = 1288847, name = "Freezing Arrow", icon = "Interface\\Icons\\spell_frost_frostblast", source = "https://www.wowhead.com/forever/spell=1288847" },
+        { id = 1288850, name = "Freezing Arrow", icon = "Interface\\Icons\\spell_hunter_exoticmunitions_frozen", source = "https://www.wowhead.com/forever/spell=1288850" },
+        { id = 1288908, name = "Pierce Armor", icon = "Interface\\Icons\\ability_warrior_riposte", source = "https://www.wowhead.com/forever/spell=1288908" },
+        { id = 1288961, name = "Multi-Shot", icon = "Interface\\Icons\\inv_111_hunter_ability_doubleknock", source = "https://www.wowhead.com/forever/spell=1288961" },
+        { id = 1289053, name = "Multi-Shot", icon = "Interface\\Icons\\inv_111_hunter_ability_doubleknock", source = "https://www.wowhead.com/forever/spell=1289053" },
+        { id = 1289375, name = "Biting Chill", icon = "Interface\\Icons\\spell_frost_arcticwinds", source = "https://www.wowhead.com/forever/spell=1289375" },
+        { id = 1293958, name = "Multi-Shot", icon = "Interface\\Icons\\inv_111_hunter_ability_doubleknock", source = "https://www.wowhead.com/forever/spell=1293958" },
+        { id = 1294269, name = "Burning Blade", icon = "Interface\\Icons\\spell_fire_flametounge", source = "https://www.wowhead.com/forever/spell=1294269" },
+        { id = 1294270, name = "Fiery Armaments", icon = "Interface\\Icons\\spell_shaman_unleashweapon_flame", source = "https://www.wowhead.com/forever/spell=1294270" },
+        { id = 1294273, name = "Chilling Blade", icon = "Interface\\Icons\\spell_frost_frostbrand", source = "https://www.wowhead.com/forever/spell=1294273" },
+        { id = 1294274, name = "Frosted Armaments", icon = "Interface\\Icons\\spell_shaman_unleashweapon_frost", source = "https://www.wowhead.com/forever/spell=1294274" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"]["Council of Thorns"] = {
+    source = "https://www.wowhead.com/forever/npc=250081/vaelorian#abilities;mode:20player",
+    sources = {
+        "https://www.wowhead.com/forever/npc=250081/vaelorian#abilities;mode:20player",
+        "https://www.wowhead.com/forever/npc=250082/elder-sendariel#abilities;mode:20player",
+        "https://www.wowhead.com/forever/npc=250083/lady-starsong",
+        "https://www.wowhead.com/forever/npc=250085/mave-whisperwind",
+    },
+    spells = {
+        { id = 1290729, name = "Fel Kindling", icon = "Interface\\Icons\\spell_fire_felimmolation", source = "https://www.wowhead.com/forever/spell=1290729" },
+        { id = 1290793, name = "Chaos Brand", icon = "Interface\\Icons\\ability_demonhunter_fierybrand", source = "https://www.wowhead.com/forever/spell=1290793" },
+        { id = 1291019, name = "Metamorphosis", icon = "Interface\\Icons\\spell_shadow_shadowform", source = "https://www.wowhead.com/forever/spell=1291019" },
+        { id = 1294592, name = "Chaotic Attack", icon = "Interface\\Icons\\creatureportrait_infernal_ball_02", source = "https://www.wowhead.com/forever/spell=1294592" },
+        { id = 1313148, name = "Fel Fire", icon = "Interface\\Icons\\spell_fire_felfire", source = "https://www.wowhead.com/forever/spell=1313148" },
+        { id = 1289127, name = "Emerald Influence", icon = "Interface\\Icons\\spell_nature_regeneration_02", source = "https://www.wowhead.com/forever/spell=1289127" },
+        { id = 1289132, name = "Astral Influence", icon = "Interface\\Icons\\spell_nature_moonglow", source = "https://www.wowhead.com/forever/spell=1289132" },
+        { id = 1289134, name = "Lunar Guidance", icon = "Interface\\Icons\\talentspec_druid_balance", source = "https://www.wowhead.com/forever/spell=1289134" },
+        { id = 1289135, name = "Lunar Guidance", icon = "Interface\\Icons\\talentspec_druid_balance", source = "https://www.wowhead.com/forever/spell=1289135" },
+        { id = 1289139, name = "Savage Guidance", icon = "Interface\\Icons\\spell_holy_blessingofagility", source = "https://www.wowhead.com/forever/spell=1289139" },
+    },
+}

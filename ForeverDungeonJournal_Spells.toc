@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: ForeverDungeonJournal: Boss Spells
-## Notes: Boss spell panel with raid data staged for upcoming journal pages.
+## Notes: Boss spell panel with dungeon and raid ability data.
 ## Author: Arroot
-## Version: 0.1.2
+## Version: 0.1.3
 ## Dependencies: ForeverDungeonJournal
 ## SavedVariables: ForeverDungeonJournal_SpellsDB
 
