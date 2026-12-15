@@ -26,6 +26,7 @@ local watcherElapsed = 0
 local reservedScrollY
 local originalScrollY
 local tabsTop
+local gamePadCatcher
 local spellAddonDB = _G.ForeverDungeonJournal_SpellsDB
 if type(spellAddonDB) ~= "table" then
     spellAddonDB = {}
@@ -56,6 +57,22 @@ local function GetSelectedBoss()
     return namespace, dungeonName, boss, dungeon
 end
 
+local function IsBossPageView()
+    if not journalFrame or journalFrame.currentView == "home" then
+        return false
+    end
+    if journalFrame.homePanel and journalFrame.homePanel:IsVisible() then
+        return false
+    end
+    if journalFrame.dungeonMapPanel and journalFrame.dungeonMapPanel:IsVisible() then
+        return false
+    end
+    if journalFrame.questListScroll and journalFrame.questListScroll:IsVisible() then
+        return false
+    end
+    return true
+end
+
 local function GetSpellCompactKey()
     local _, dungeonName, boss = GetSelectedBoss()
     if not dungeonName or not boss then
@@ -77,6 +94,7 @@ local function CurrentSelectionKey()
         .. "\31" .. tostring(dungeon and dungeon.recipeSearch and "recipe-search" or "")
         .. "\31" .. tostring(boss and boss.trash and "trash-row" or "")
         .. "\31" .. tostring(boss and boss.recipeTab and "recipe-row" or "")
+        .. "\31" .. tostring(IsBossPageView() and "bosses-view" or "other-view")
 end
 
 local function SetRowBackdrop(row)
@@ -174,6 +192,31 @@ local function PositionCompactButton()
     return true
 end
 
+local function ScrollSpellRowIntoView(row)
+    if not (row and lootScroll) then
+        return
+    end
+
+    local top, bottom = row:GetTop(), row:GetBottom()
+    local scrollTop, scrollBottom = lootScroll:GetTop(), lootScroll:GetBottom()
+    if not (top and bottom and scrollTop and scrollBottom) then
+        return
+    end
+
+    local current = lootScroll:GetVerticalScroll() or 0
+    local maximum = lootScroll:GetVerticalScrollRange() or 0
+    local delta = 0
+    if top > scrollTop then
+        delta = -(top - scrollTop) - 6
+    elseif bottom < scrollBottom then
+        delta = (scrollBottom - bottom) + 6
+    end
+
+    if delta ~= 0 then
+        lootScroll:SetVerticalScroll(math.max(0, math.min(maximum, current + delta)))
+    end
+end
+
 local function UpdateCompactButton(detailedHeight, rowTheme)
     if not compactButton then
         return
@@ -240,6 +283,34 @@ local function CreateSpellRow()
         end
     end)
 
+    -- The journal's gamepad navigator scans direct children of its main frame.
+    -- This invisible target follows the row while keeping the row inside its scroll child.
+    row.controllerTarget = CreateFrame("Button", nil, journalFrame)
+    row.controllerTarget:SetSize(10, 10)
+    row.controllerTarget:SetFrameStrata(journalFrame:GetFrameStrata())
+    row.controllerTarget:SetFrameLevel((journalFrame:GetFrameLevel() or 1) + 5)
+    row.controllerTarget:EnableMouse(false)
+    row.controllerTarget:Hide()
+    row.controllerTarget:SetScript("OnEnter", function(self)
+        local targetRow = self.spellRow
+        if not targetRow then
+            return
+        end
+        ScrollSpellRowIntoView(targetRow)
+        local onEnter = targetRow:GetScript("OnEnter")
+        if onEnter then
+            pcall(onEnter, targetRow)
+        end
+    end)
+    row.controllerTarget:SetScript("OnLeave", function(self)
+        local targetRow = self.spellRow
+        local onLeave = targetRow and targetRow:GetScript("OnLeave")
+        if onLeave then
+            pcall(onLeave, targetRow)
+        end
+    end)
+    row.controllerTarget.spellRow = row
+
     return row
 end
 
@@ -253,6 +324,9 @@ end
 local function HideUnusedRows(firstUnused)
     for index = firstUnused, #spellRows do
         spellRows[index]:Hide()
+        if spellRows[index].controllerTarget then
+            spellRows[index].controllerTarget:Hide()
+        end
     end
 end
 
@@ -331,6 +405,13 @@ local function RefreshSpellRows()
         row:ClearAllPoints()
         row:SetPoint("TOPLEFT", spellContent, "TOPLEFT", 0, -yOffset)
         row:Show()
+        local controllerTarget = row.controllerTarget
+        if controllerTarget then
+            controllerTarget:ClearAllPoints()
+            controllerTarget:SetPoint("TOPLEFT", row, "TOPLEFT")
+            controllerTarget:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT")
+            controllerTarget:SetShown(activeTab == "spells")
+        end
 
         yOffset = yOffset + rowHeight + (compact and 3 or ROW_GAP)
         detailedYOffset = detailedYOffset + detailedRowHeight + ROW_GAP
@@ -421,7 +502,7 @@ local function UpdateTabVisibility()
     end
 
     local _, _, boss, dungeon = GetSelectedBoss()
-    local shouldShow = boss ~= nil and not IsSpecialJournalPage(dungeon, boss)
+    local shouldShow = IsBossPageView() and boss ~= nil and not IsSpecialJournalPage(dungeon, boss)
     lastObservedSelectionKey = CurrentSelectionKey()
 
     if not shouldShow then
@@ -430,7 +511,8 @@ local function UpdateTabVisibility()
         spellsTab:Hide()
         if compactButton then compactButton:Hide() end
         local lootTitle = journalFrame.lootTitle
-        ReserveTabRow(false, lootTitle and lootTitle:IsShown())
+        local titleShown = IsBossPageView() and lootTitle and lootTitle:IsShown()
+        ReserveTabRow(false, titleShown)
         return false
     end
 
@@ -493,6 +575,11 @@ local function ApplyActiveTab()
         RestoreNativeLootCompactButton()
         if compactButton then compactButton:Hide() end
         spellContent:Hide()
+        for _, row in ipairs(spellRows) do
+            if row.controllerTarget then
+                row.controllerTarget:Hide()
+            end
+        end
         lootContent:Show()
         lootScroll:SetScrollChild(lootContent)
         lootScroll:SetVerticalScroll(0)
@@ -502,6 +589,76 @@ end
 local function SelectTab(tab)
     activeTab = tab == "spells" and "spells" or "items"
     ApplyActiveTab()
+
+    -- The journal's gamepad navigator exposes this callback for moving its
+    -- focus cursor to a control. Keep focus on a visible row after swapping
+    -- scroll children so LT/RT and the A button continue working.
+    local target
+    if activeTab == "spells" then
+        for _, row in ipairs(spellRows) do
+            if row.controllerTarget and row.controllerTarget:IsShown() then
+                target = row.controllerTarget
+                break
+            end
+        end
+    elseif lootContent and lootContent.GetChildren then
+        for _, child in ipairs({ lootContent:GetChildren() }) do
+            if child.item and child.IsVisible and child:IsVisible()
+                and child.IsEnabled and child:IsEnabled() ~= false
+            then
+                target = child
+                break
+            end
+        end
+    end
+
+    if not target then
+        target = activeTab == "spells" and itemsTab or spellsTab
+    end
+    if target and journalFrame and type(journalFrame.SmartNavigationOnSelect) == "function" then
+        pcall(journalFrame.SmartNavigationOnSelect, journalFrame, target)
+    end
+end
+
+local function ToggleSpellTabFromGamePad()
+    if not (IsBossPageView() and itemsTab and itemsTab:IsShown() and spellsTab and spellsTab:IsShown()) then
+        return false
+    end
+    SelectTab(activeTab == "items" and "spells" or "items")
+    return true
+end
+
+local function InstallGamePadToggle()
+    if gamePadCatcher or not journalFrame or not journalFrame.GetChildren then
+        return gamePadCatcher ~= nil
+    end
+
+    for _, child in ipairs({ journalFrame:GetChildren() }) do
+        if child.GetScript and child.HookScript
+            and child:GetScript("OnGamePadButtonDown")
+            and child:GetScript("OnKeyDown")
+            and child:GetScript("OnUpdate")
+        then
+            child:HookScript("OnGamePadButtonDown", function(_, button)
+                if button == "PAD3" then
+                    ToggleSpellTabFromGamePad()
+                end
+            end)
+            child:HookScript("OnKeyDown", function(self, key)
+                local namespace = _G.ForeverDungeonJournal_NS
+                if key == "X" and namespace and namespace.fakePad then
+                    if self.SetPropagateKeyboardInput then
+                        pcall(self.SetPropagateKeyboardInput, self, false)
+                    end
+                    ToggleSpellTabFromGamePad()
+                end
+            end)
+            gamePadCatcher = child
+            return true
+        end
+    end
+
+    return false
 end
 
 local function OnLootRefreshed()
@@ -531,6 +688,19 @@ end
 local function OnBossSelected()
     UpdateTabVisibility()
     ApplyActiveTab()
+    -- After A selects an NPC, put the controller cursor on the available
+    -- Spells button so the user can open the spell list with the next A press.
+    if spellsTab and spellsTab:IsShown() and journalFrame
+        and type(journalFrame.SmartNavigationOnSelect) == "function"
+    then
+        pcall(journalFrame.SmartNavigationOnSelect, journalFrame, spellsTab)
+    end
+end
+
+local function OnHomePageShown()
+    activeTab = "items"
+    UpdateTabVisibility()
+    ApplyActiveTab()
 end
 
 local function CreateIntegration()
@@ -554,22 +724,30 @@ local function CreateIntegration()
     emptyLabel:SetWordWrap(true)
     emptyLabel:SetText("No spell information is available for this boss yet.")
 
-    itemsTab = CreateFrame("Button", nil, rightPanel, "UIPanelButtonTemplate")
+    -- Keep companion controls as main-frame children so FDJ's gamepad focus
+    -- scanner includes them without adding hooks to the original addon.
+    itemsTab = CreateFrame("Button", nil, journalFrame, "UIPanelButtonTemplate")
     itemsTab:SetSize(72, 22)
+    itemsTab:SetFrameStrata(rightPanel:GetFrameStrata())
+    itemsTab:SetFrameLevel((rightPanel:GetFrameLevel() or 1) + 5)
     itemsTab:SetText("Items")
     itemsTab:SetScript("OnClick", function()
         SelectTab("items")
     end)
 
-    spellsTab = CreateFrame("Button", nil, rightPanel, "UIPanelButtonTemplate")
+    spellsTab = CreateFrame("Button", nil, journalFrame, "UIPanelButtonTemplate")
     spellsTab:SetSize(72, 22)
+    spellsTab:SetFrameStrata(rightPanel:GetFrameStrata())
+    spellsTab:SetFrameLevel((rightPanel:GetFrameLevel() or 1) + 5)
     spellsTab:SetText("Spells")
     spellsTab:SetScript("OnClick", function()
         SelectTab("spells")
     end)
 
-    compactButton = CreateFrame("Button", nil, rightPanel, "BackdropTemplate")
+    compactButton = CreateFrame("Button", nil, journalFrame, "BackdropTemplate")
     compactButton:SetSize(104, 20)
+    compactButton:SetFrameStrata(rightPanel:GetFrameStrata())
+    compactButton:SetFrameLevel((rightPanel:GetFrameLevel() or 1) + 5)
     PositionCompactButton()
     SetRowBackdrop(compactButton)
     compactButton.text = compactButton:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalSmall")
@@ -624,6 +802,10 @@ local function InstallHooks()
         hooksecurefunc("SelectBoss", OnBossSelected)
         addon.selectBossHooked = true
     end
+    if type(_G.ShowHomePage) == "function" and not addon.showHomePageHooked then
+        hooksecurefunc("ShowHomePage", OnHomePageShown)
+        addon.showHomePageHooked = true
+    end
 end
 
 local function Initialize()
@@ -636,6 +818,7 @@ local function Initialize()
 
     integrationReady = true
     InstallHooks()
+    InstallGamePadToggle()
 end
 
 local selectionWatcher = CreateFrame("Frame")
@@ -651,6 +834,7 @@ selectionWatcher:SetScript("OnUpdate", function(_, elapsed)
         return
     end
     watcherElapsed = 0
+    InstallGamePadToggle()
 
     local key = CurrentSelectionKey()
     if key ~= lastObservedSelectionKey then

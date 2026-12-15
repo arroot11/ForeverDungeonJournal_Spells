@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 — 2026-12-14
+- Hide Items, Spells, and Compact/Detailed controls outside the boss page.
+- Added X-button and keyboard-simulation shortcuts to switch between Items and Spells.
+- After selecting a boss with the controller, focus Spells; after switching tabs, focus the visible item or spell row for navigation and scrolling.
+- Added gamepad focus targets for Items, Spells, compact view, and spell rows.
+
 ## 0.1.3 — 2026-12-10
 - Added 115 Wowhead: Forever spell entries for 5 Barrow Deeps bosses and 9 Hyjal Summit bosses.
 - Added Council of Thorns abilities for Vaelorian, Elder Sendariel, Lady Starsong, and Mave Whisperwind.

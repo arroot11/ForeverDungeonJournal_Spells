@@ -13,6 +13,29 @@ Trash Drops pages.
 Long spell lists show a Compact/Detailed button when detailed rows would
 overflow the pane. The choice is saved per boss by this companion addon.
 
+Controller focus uses ForeverDungeonJournal's built-in gamepad navigation.
+The Items and Spells tabs, compact toggle, and spell rows can be focused; A
+activates a focused control, X switches between Items and Spells, and the
+triggers scroll the spell list.
+
+After selecting a boss with the controller, press A on the focused Spells
+button. Focus then moves to the first spell so the triggers can scroll it.
+
+If you do not have a controller, the journal has a keyboard simulation mode.
+With the journal open, run:
+
+```text
+/run ForeverDungeonJournal_NS.fakePad=true; ForeverDungeonJournalFrame.FocusGamepad()
+```
+
+Use the arrow keys to move, Enter to activate, X to switch between Items and
+Spells, Backspace to go back, and Insert/Delete to scroll. To turn simulation
+off, run:
+
+```text
+/run ForeverDungeonJournal_NS.fakePad=nil; ForeverDungeonJournalFrame.UnfocusGamepad()
+```
+
 Boss ability data belongs in Data.lua. The base list was imported from the
 supplied ForeverBossSpellsWithIcons.txt file, then supplemented with
 Wowhead ability pages and supplied spell-name/icon data. Paired NPCs are
