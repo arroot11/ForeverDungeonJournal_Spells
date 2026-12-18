@@ -2999,3 +2999,91 @@ addon.Bosses["Hyjal Summit"]["Council of Thorns"] = {
         { id = 1289139, name = "Savage Guidance", icon = "Interface\\Icons\\spell_holy_blessingofagility", source = "https://www.wowhead.com/forever/spell=1289139" },
     },
 }
+
+-- Additional raid and dungeon boss spells supplied from Wowhead: Forever.
+addon.Bosses["Barrow Deeps"] = addon.Bosses["Barrow Deeps"] or {}
+addon.Bosses["Barrow Deeps"]["Ravus and Darlissa"] = {
+    source = "https://www.wowhead.com/forever/npc=259905/ravus#abilities;mode:n10",
+    spells = {
+        { id = 8050, name = "Flame Shock", icon = "Interface\\Icons\\spell_fire_flameshock", source = "https://www.wowhead.com/forever/spell=8050" },
+        { id = 8924, name = "Moonfire", icon = "Interface\\Icons\\spell_nature_starfall", source = "https://www.wowhead.com/forever/spell=8924" },
+        { id = 11374, name = "Gift of Arthas", icon = "Interface\\Icons\\spell_nature_nullifydisease", source = "https://www.wowhead.com/forever/spell=11374" },
+        { id = 13553, name = "Serpent Sting", icon = "Interface\\Icons\\ability_hunter_quickshot", source = "https://www.wowhead.com/forever/spell=13553" },
+        { id = 13810, name = "Frost Trap", icon = "Interface\\Icons\\spell_frost_frostnova", source = "https://www.wowhead.com/forever/spell=13810" },
+        { id = 15258, name = "Shadow Weaving", icon = "Interface\\Icons\\spell_shadow_blackplague", source = "https://www.wowhead.com/forever/spell=15258" },
+        { id = 19254, name = "Touch of Weakness", icon = "Interface\\Icons\\spell_shadow_deadofnight", source = "https://www.wowhead.com/forever/spell=19254" },
+        { id = 27868, name = "Freeze", icon = "Interface\\Icons\\spell_frost_glacier", source = "https://www.wowhead.com/forever/spell=27868" },
+        { id = 1292375, name = "Primal Attraction", icon = "Interface\\Icons\\inv_valentinescardtornleft", source = "https://www.wowhead.com/forever/spell=1292375" },
+        { id = 1292397, name = "Out With a Bang", icon = "Interface\\Icons\\sha_spell_warlock_demonsoul_nightborne", source = "https://www.wowhead.com/forever/spell=1292397" },
+        { id = 1292406, name = "Out With a Bang", icon = "Interface\\Icons\\sha_spell_warlock_demonsoul_nightborne", source = "https://www.wowhead.com/forever/spell=1292406" },
+        { id = 1292412, name = "Wicked Discharge", icon = "Interface\\Icons\\ability_hunter_harass", source = "https://www.wowhead.com/forever/spell=1292412" },
+        { id = 1292465, name = "Ravish", icon = "Interface\\Icons\\inv_misc_crop_01", source = "https://www.wowhead.com/forever/spell=1292465" },
+        { id = 1293180, name = "Passion Nova", icon = "Interface\\Icons\\inv_misc_greateressence", source = "https://www.wowhead.com/forever/spell=1293180" },
+        { id = 1302715, name = "Rebuked", icon = "Interface\\Icons\\spell_holy_rebuke", source = "https://www.wowhead.com/forever/spell=1302715" },
+        { id = 1309016, name = "Love Crazed", icon = "Interface\\Icons\\spell_shadow_unholyfrenzy", source = "https://www.wowhead.com/forever/spell=1309016" },
+    },
+}
+
+addon.Bosses["Barrow Deeps"]["Del'lynar Songwood"] = {
+    source = "https://www.wowhead.com/forever/npc=259911/dellynar-songwood#abilities;mode:n10",
+    spells = {
+        { id = 1295651, name = "Runic Tempest", icon = "Interface\\Icons\\spell_mage_nethertempest", source = "https://www.wowhead.com/forever/spell=1295651" },
+        { id = 1295659, name = "Runic Tempest", icon = "Interface\\Icons\\spell_mage_nethertempest", source = "https://www.wowhead.com/forever/spell=1295659" },
+        { id = 1295752, name = "Arcane Orb", icon = "Interface\\Icons\\spell_mage_arcaneorb", source = "https://www.wowhead.com/forever/spell=1295752" },
+        { id = 1295764, name = "Arcane Orb", icon = "Interface\\Icons\\spell_mage_arcaneorb", source = "https://www.wowhead.com/forever/spell=1295764" },
+        { id = 1296873, name = "Runic Tempest", icon = "Interface\\Icons\\spell_mage_nethertempest", source = "https://www.wowhead.com/forever/spell=1296873" },
+        { id = 1296945, name = "Inexorable Advance", icon = "Interface\\Icons\\trade_engineering", source = "https://www.wowhead.com/forever/spell=1296945" },
+        { id = 1297881, name = "Arcane Orb", icon = "Interface\\Icons\\spell_mage_arcaneorb", source = "https://www.wowhead.com/forever/spell=1297881" },
+        { id = 1297898, name = "Inexorable Advance", icon = "Interface\\Icons\\ability_mage_massinvisibility", source = "https://www.wowhead.com/forever/spell=1297898" },
+        { id = 1297905, name = "Overflowing Mana", icon = "Interface\\Icons\\ability_mage_netherwindpresence", source = "https://www.wowhead.com/forever/spell=1297905" },
+        { id = 1297966, name = "Time Stop", icon = "Interface\\Icons\\spell_mage_altertime_active", source = "https://www.wowhead.com/forever/spell=1297966" },
+        { id = 1297971, name = "Open Portal", icon = "Interface\\Icons\\spell_arcane_blast", source = "https://www.wowhead.com/forever/spell=1297971" },
+        { id = 1298674, name = "Arcane Vulnerability", icon = "Interface\\Icons\\inv_enchant_essencearcanelarge", source = "https://www.wowhead.com/forever/spell=1298674" },
+    },
+}
+
+addon.Bosses["Barrow Deeps"]["Sonya Darkhallow"] = {
+    source = "https://www.wowhead.com/forever/npc=259912/sonya-darkhallow#abilities;mode:n10",
+    spells = {
+        { id = 1285606, name = "Avatar of Vengeance", icon = "Interface\\Icons\\inv_pet_wardenowl", source = "https://www.wowhead.com/forever/spell=1285606" },
+        { id = 1285610, name = "Avatar of Vengeance", icon = "Interface\\Icons\\spell_shadow_unholyfrenzy", source = "https://www.wowhead.com/forever/spell=1285610" },
+        { id = 1292387, name = "Shadow Strike", icon = "Interface\\Icons\\ability_rogue_shadowstrike", source = "https://www.wowhead.com/forever/spell=1292387" },
+        { id = 1292396, name = "Fan of Knives", icon = "Interface\\Icons\\ability_rogue_fanofknives", source = "https://www.wowhead.com/forever/spell=1292396" },
+        { id = 1292467, name = "Blink", icon = "Interface\\Icons\\spell_arcane_blink", source = "https://www.wowhead.com/forever/spell=1292467" },
+        { id = 1292753, name = "Forceful Kick", icon = "Interface\\Icons\\ability_monk_roundhousekick", source = "https://www.wowhead.com/forever/spell=1292753" },
+        { id = 1292836, name = "Avatar of Vengeance", icon = "Interface\\Icons\\inv_pet_wardenowl", source = "https://www.wowhead.com/forever/spell=1292836" },
+        { id = 1292989, name = "Enveloping Shadows", icon = "Interface\\Icons\\spell_shadow_auraofdarkness", source = "https://www.wowhead.com/forever/spell=1292989" },
+        { id = 1293002, name = "Deepening Shadows", icon = "Interface\\Icons\\spell_shadow_auraofdarkness", source = "https://www.wowhead.com/forever/spell=1293002" },
+        { id = 1295482, name = "Traps of Night", icon = "Interface\\Icons\\spell_shadow_twilight", source = "https://www.wowhead.com/forever/spell=1295482" },
+        { id = 1295565, name = "Avatar of Vengeance", icon = "Interface\\Icons\\trade_engineering", source = "https://www.wowhead.com/forever/spell=1295565" },
+        { id = 1305053, name = "Shadow Barrage", icon = "Interface\\Icons\\spell_holy_circleofrenewal_shadow", source = "https://www.wowhead.com/forever/spell=1305053" },
+        { id = 1305343, name = "Shadow Pool", icon = "Interface\\Icons\\ability_rogue_envelopingshadows", source = "https://www.wowhead.com/forever/spell=1305343" },
+    },
+}
+
+addon.Bosses["Hyjal Summit"] = addon.Bosses["Hyjal Summit"] or {}
+addon.Bosses["Hyjal Summit"]["Nythus the Dreambound"] = {
+    source = "https://www.wowhead.com/forever/npc=250078/nythus-the-dreambound#abilities;mode:20player",
+    spells = {
+        { id = 1270257, name = "Rootbound Agony", icon = "Interface\\Icons\\inv_misc_root_02", source = "https://www.wowhead.com/forever/spell=1270257" },
+        { id = 1270260, name = "Rootbound Agony", icon = "Interface\\Icons\\inv_misc_root_02", source = "https://www.wowhead.com/forever/spell=1270260" },
+        { id = 1270262, name = "Emerald Lightning", icon = "Interface\\Icons\\ability_deathwing_grasping_tendrilsgreen", source = "https://www.wowhead.com/forever/spell=1270262" },
+        { id = 1270643, name = "Unstable Dream", icon = "Interface\\Icons\\spell_fire_burnoutgreen", source = "https://www.wowhead.com/forever/spell=1270643" },
+        { id = 1270648, name = "Dreamless Waking", icon = "Interface\\Icons\\inv_legion_faction_dreamweavers", source = "https://www.wowhead.com/forever/spell=1270648" },
+        { id = 1271000, name = "Crushing Brambles", icon = "Interface\\Icons\\spell_nature_stranglevines", source = "https://www.wowhead.com/forever/spell=1271000" },
+        { id = 1271091, name = "Anguished Outburst", icon = "Interface\\Icons\\spell_nature_corrosivebreath", source = "https://www.wowhead.com/forever/spell=1271091" },
+        { id = 1296416, name = "Emerald Lightning", icon = "Interface\\Icons\\ability_deathwing_grasping_tendrilsgreen", source = "https://www.wowhead.com/forever/spell=1296416" },
+        { id = 1315237, name = "Breath of Decay", icon = "Interface\\Icons\\spell_deathknight_necroticplague", source = "https://www.wowhead.com/forever/spell=1315237" },
+    },
+}
+
+addon.Bosses["Ruins of Lordaeron"] = addon.Bosses["Ruins of Lordaeron"] or {}
+addon.Bosses["Ruins of Lordaeron"]["Lordaeron Captain"] = {
+    source = "https://www.wowhead.com/forever/npc=255699/lordaeron-captain#abilities;mode:normal",
+    spells = {
+        { id = 5532, name = "Cleave", icon = "Interface\\Icons\\ability_warrior_cleave", source = "https://www.wowhead.com/forever/spell=5532" },
+        { id = 7165, name = "Battle Stance", icon = "Interface\\Icons\\ability_warrior_offensivestance", source = "https://www.wowhead.com/forever/spell=7165" },
+        { id = 9080, name = "Hamstring", icon = "Interface\\Icons\\ability_shockwave", source = "https://www.wowhead.com/forever/spell=9080" },
+        { id = 1266050, name = "Apparition", icon = "Interface\\Icons\\spell_magic_lesserinvisibilty", source = "https://www.wowhead.com/forever/spell=1266050" },
+    },
+}

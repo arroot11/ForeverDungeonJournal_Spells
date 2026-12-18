@@ -2,7 +2,7 @@
 ## Title: ForeverDungeonJournal: Boss Spells
 ## Notes: Boss spell panel with controller navigation, dungeon and raid ability data.
 ## Author: Arroot
-## Version: 0.1.4
+## Version: 0.1.5
 ## Dependencies: ForeverDungeonJournal
 ## SavedVariables: ForeverDungeonJournal_SpellsDB
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 — 2026-12-18
+- Added 54 spell entries for Lordaeron Captain, Ravus and Darlissa, Del'lynar Songwood, Sonya Darkhallow, and Nythus the Dreambound.
+- Positioned spell tooltips beside their icons, matching item tooltip placement.
+
 ## 0.1.4 — 2026-12-14
 - Hide Items, Spells, and Compact/Detailed controls outside the boss page.
 - Added X-button and keyboard-simulation shortcuts to switch between Items and Spells.

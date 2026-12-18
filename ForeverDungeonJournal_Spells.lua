@@ -270,11 +270,17 @@ local function CreateSpellRow()
 
     row:SetScript("OnEnter", function(self)
         if self.spellID and GameTooltip and GameTooltip.SetHyperlink then
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetOwner(self, "ANCHOR_NONE")
             local ok = pcall(GameTooltip.SetHyperlink, GameTooltip, "spell:" .. tostring(self.spellID))
             if not ok then
                 GameTooltip:Hide()
+                return
             end
+            if GameTooltip.SetClampedToScreen then
+                GameTooltip:SetClampedToScreen(true)
+            end
+            GameTooltip:ClearAllPoints()
+            GameTooltip:SetPoint("BOTTOMLEFT", self.icon or self, "TOPRIGHT", 4, 4)
         end
     end)
     row:SetScript("OnLeave", function()
